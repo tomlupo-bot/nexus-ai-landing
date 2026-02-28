@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus AI — Intelligent Automation for Growing Businesses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0a0f2c;
+      --navy-mid: #111936;
+      --navy-light: #1a2448;
+      --blue: #4f7df9;
+      --blue-light: #7299fb;
+      --blue-dark: #3566e8;
+      --white: #ffffff;
+      --off-white: #f7f8fc;
+      --gray-100: #f1f3f9;
+      --gray-300: #c4ccdf;
+      --gray-500: #7a85a3;
+      --gray-700: #3d4663;
+      --text: #1a2448;
+      --radius: 12px;
+      --radius-lg: 20px;
+      --shadow: 0 4px 24px rgba(10,15,44,0.10);
+      --shadow-lg: 0 12px 48px rgba(10,15,44,0.16);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(10,15,44,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.3s; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.5px; }
+    .logo-icon { width: 34px; height: 34px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border-radius: var(--radius); font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 0.2s; border: none; font-family: inherit; }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79,125,249,0.4); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.3); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.07); }
+    .btn-lg { padding: 14px 32px; font-size: 1rem; border-radius: 14px; }
+    .btn-xl { padding: 18px 40px; font-size: 1.05rem; border-radius: 14px; }
+    .hamburger { display: none; background: none; border: none; color: var(--white); cursor: pointer; padding: 4px; }
+    .mobile-menu { display: none; position: fixed; top: 68px; left: 0; right: 0; background: var(--navy-mid); border-bottom: 1px solid rgba(255,255,255,0.07); padding: 16px 24px 24px; z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; color: rgba(255,255,255,0.8); text-decoration: none; padding: 10px 0; font-weight: 500; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .mobile-menu .btn { margin-top: 16px; width: 100%; justify-content: center; }
+
+    /* HERO */
+    #hero { background: var(--navy); min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 100px 24px 80px; }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(79,125,249,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(79,125,249,0.06) 1px, transparent 1px); background-size: 60px 60px; }
+    .hero-glow { position: absolute; top: -20%; left: 50%; transform: translateX(-50%); width: 900px; height: 600px; background: radial-gradient(ellipse, rgba(79,125,249,0.18) 0%, transparent 70%); }
+    .hero-glow-2 { position: absolute; bottom: -10%; right: -10%; width: 500px; height: 500px; background: radial-gradient(ellipse, rgba(79,125,249,0.10) 0%, transparent 70%); }
+    .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(79,125,249,0.15); border: 1px solid rgba(79,125,249,0.3); color: var(--blue-light); padding: 6px 16px; border-radius: 100px; font-size: 0.82rem; font-weight: 600; margin-bottom: 28px; letter-spacing: 0.3px; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 900; color: var(--white); line-height: 1.1; letter-spacing: -1.5px; margin-bottom: 24px; }
+    .hero h1 .accent { color: var(--blue); }
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,255,255,0.65); max-width: 620px; margin: 0 auto 40px; line-height: 1.7; font-weight: 400; }
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .hero-trust { margin-top: 60px; color: rgba(255,255,255,0.35); font-size: 0.82rem; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero-logos { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+    .hero-logo-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: rgba(255,255,255,0.45); padding: 8px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; }
+
+    /* SECTIONS */
+    section { padding: 96px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; color: var(--blue); font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--navy); letter-spacing: -0.8px; line-height: 1.2; margin-bottom: 16px; }
+    .section-sub { font-size: 1.05rem; color: var(--gray-500); max-width: 560px; line-height: 1.7; }
+    .section-header { margin-bottom: 60px; }
+    .section-header.centered { text-align: center; }
+    .section-header.centered .section-sub { margin: 0 auto; }
+
+    /* PROBLEM */
+    #problem { background: var(--off-white); }
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .problem-card { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow); transition: transform 0.25s, box-shadow 0.25s; }
+    .problem-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .problem-icon { width: 52px; height: 52px; background: #fff0f0; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #e05252; }
+    .problem-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .problem-card p { font-size: 0.92rem; color: var(--gray-500); line-height: 1.65; }
+
+    /* SERVICES */
+    #services { background: var(--white); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .service-card { background: var(--off-white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 36px 32px; transition: all 0.25s; position: relative; overflow: hidden; }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--blue); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); background: var(--white); }
+    .service-icon { width: 52px; height: 52px; background: rgba(79,125,249,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--blue); }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .service-card p { font-size: 0.92rem; color: var(--gray-500); line-height: 1.65; }
+    .service-link { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-size: 0.88rem; font-weight: 600; text-decoration: none; margin-top: 16px; transition: gap 0.2s; }
+    .service-link:hover { gap: 10px; }
+
+    /* BENEFITS */
+    #benefits { background: var(--navy); position: relative; overflow: hidden; }
+    #benefits::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(79,125,249,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(79,125,249,0.05) 1px, transparent 1px); background-size: 60px 60px; }
+    .benefits-inner { position: relative; z-index: 1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-top: 56px; }
+    .stat-item { text-align: center; }
+    .stat-number { font-size: clamp(2.5rem, 5vw, 3.8rem); font-weight: 900; color: var(--white); letter-spacing: -2px; line-height: 1; margin-bottom: 8px; }
+    .stat-number span { color: var(--blue); }
+    .stat-label { font-size: 0.92rem; color: rgba(255,255,255,0.55); font-weight: 500; line-height: 1.5; }
+    #benefits .section-title { color: var(--white); }
+    #benefits .section-sub { color: rgba(255,255,255,0.55); }
+
+    /* HOW IT WORKS */
+    #how { background: var(--off-white); }
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+    .step-card { background: var(--white); border-radius: var(--radius-lg); padding: 36px 28px; box-shadow: var(--shadow); }
+    .step-num { width: 40px; height: 40px; background: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 800; color: var(--white); margin-bottom: 20px; }
+    .step-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+    .step-card p { font-size: 0.92rem; color: var(--gray-500); line-height: 1.65; }
+
+    /* TESTIMONIALS */
+    #testimonials { background: var(--white); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .testimonial-card { background: var(--off-white); border: 1px solid var(--gray-100); border-radius: var(--radius-lg); padding: 36px 32px; transition: transform 0.25s; }
+    .testimonial-card:hover { transform: translateY(-4px); }
+    .stars { color: #f5a623; font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-card blockquote { font-size: 0.97rem; color: var(--gray-700); line-height: 1.75; font-style: italic; margin-bottom: 24px; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; color: var(--white); flex-shrink: 0; }
+    .author-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); }
+    .author-role { font-size: 0.8rem; color: var(--gray-500); margin-top: 2px; }
+
+    /* FAQ */
+    #faq { background: var(--off-white); }
+    .faq-list { max-width: 780px; margin: 0 auto; }
+    .faq-item { background: var(--white); border: 1px solid var(--gray-100); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+    .faq-question { width: 100%; background: none; border: none; padding: 22px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; font-family: inherit; font-size: 0.97rem; font-weight: 600; color: var(--navy); text-align: left; transition: background 0.2s; }
+    .faq-question:hover { background: var(--off-white); }
+    .faq-question.open { color: var(--blue); }
+    .faq-icon { flex-shrink: 0; color: var(--gray-500); transition: transform 0.3s; }
+    .faq-question.open .faq-icon { transform: rotate(45deg); color: var(--blue); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .faq-answer.open { max-height: 300px; }
+    .faq-answer p { padding: 0 28px 22px; font-size: 0.92rem; color: var(--gray-500); line-height: 1.75; }
+
+    /* FINAL CTA */
+    #cta { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 50%, var(--blue-light) 100%); position: relative; overflow: hidden; text-align: center; padding: 96px 24px; }
+    #cta::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 48px 48px; }
+    .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    #cta h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; color: var(--white); letter-spacing: -1px; line-height: 1.2; margin-bottom: 16px; }
+    #cta p { font-size: 1.05rem; color: rgba(255,255,255,0.8); margin-bottom: 40px; line-height: 1.7; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-white { background: var(--white); color: var(--blue-dark); font-weight: 700; }
+    .btn-white:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .btn-ghost { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4); }
+    .btn-ghost:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: rgba(255,255,255,0.6); padding: 72px 24px 32px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    .footer-brand p { font-size: 0.9rem; line-height: 1.7; margin-top: 16px; max-width: 280px; }
+    .footer-col h4 { font-size: 0.82rem; font-weight: 700; color: var(--white); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 12px; }
+    .footer-col a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 0.85rem; }
+    .social-links { display: flex; gap: 14px; }
+    .social-link { width: 36px; height: 36px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.09); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); text-decoration: none; transition: all 0.2s; }
+    .social-link:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
+
+    /* ANIMATIONS */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+    .fade-in-delay-4 { transition-delay: 0.4s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 700px) {
+      .nav-links, .nav-right .btn-outline { display: none; }
+      .hamburger { display: block; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      section { padding: 72px 20px; }
+      #hero { padding: 100px 20px 72px; }
+    }
+    @media (max-width: 480px) { .hero-actions { flex-direction: column; align-items: stretch; } .hero-actions .btn { justify-content: center; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <i data-lucide="zap" style="width:18px;height:18px;color:white;stroke-width:2.5"></i>
+      </div>
+      Nexus AI
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problem">Challenges</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">Process</a></li>
+      <li><a href="#testimonials">Results</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#testimonials" class="btn btn-outline">See Results</a>
+      <a href="#cta" class="btn btn-primary">Book a Call</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <i data-lucide="menu" style="width:24px;height:24px"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#problem" onclick="closeMobile()">Challenges</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#how" onclick="closeMobile()">Process</a>
+  <a href="#testimonials" onclick="closeMobile()">Results</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="#cta" class="btn btn-primary" onclick="closeMobile()">Book a Free Strategy Call</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <i data-lucide="sparkles" style="width:13px;height:13px"></i>
+      AI-Powered Transformation for SMEs
+    </div>
+    <h1>Stop Doing <span class="accent">Manually</span><br>What AI Can Do Better</h1>
+    <p class="hero-sub">Nexus AI helps small and medium businesses cut operational costs, eliminate bottlenecks, and grow faster — through practical, affordable AI automation tailored to your industry.</p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn btn-primary btn-xl">
+        Book a Free Strategy Call
+        <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+      </a>
+      <a href="#services" class="btn btn-outline btn-xl">Explore Services</a>
+    </div>
+    <div class="hero-trust">Trusted by 120+ SMEs across Europe &amp; North America</div>
+    <div class="hero-logos">
+      <div class="hero-logo-pill">Retail &amp; E-Commerce</div>
+      <div class="hero-logo-pill">Professional Services</div>
+      <div class="hero-logo-pill">Healthcare</div>
+      <div class="hero-logo-pill">Logistics</div>
+      <div class="hero-logo-pill">Finance</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-label">
+        <i data-lucide="alert-triangle" style="width:14px;height:14px"></i>
+        The Problem
+      </div>
+      <h2 class="section-title">Your Competitors Are Automating.<br>Are You?</h2>
+      <p class="section-sub">Most SMEs are leaving significant money and time on the table — not because they lack ambition, but because they don't know where to start.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card fade-in fade-in-delay-1">
+        <div class="problem-icon"><i data-lucide="clock" style="width:24px;height:24px"></i></div>
+        <h3>Drowning in Repetitive Tasks</h3>
+        <p>Your team spends hours on manual data entry, report generation, and routine communications that could be fully automated — stealing time from high-value work.</p>
+      </div>
+      <div class="problem-card fade-in fade-in-delay-2">
+        <div class="problem-icon"><i data-lucide="trending-down" style="width:24px;height:24px"></i></div>
+        <h3>Siloed Data, Blind Decisions</h3>
+        <p>Critical business data sits across spreadsheets, legacy systems, and disconnected apps. You're making decisions without a clear, real-time picture of your business.</p>
+      </div>
+      <div class="problem-card fade-in fade-in-delay-3">
+        <div class="problem-icon"><i data-lucide="users" style="width:24px;height:24px"></i></div>
+        <h3>Customers Slipping Through the Cracks</h3>
+        <p>Slow response times, inconsistent follow-ups, and generic communication frustrate customers and hand opportunities to competitors who move faster.</p>
+      </div>
+      <div class="problem-card fade-in fade-in-delay-4">
+        <div class="problem-icon"><i data-lucide="dollar-sign" style="width:24px;height:24px"></i></div>
+        <h3>Scaling Costs Outpace Revenue</h3>
+        <p>Hiring more staff to handle growth is expensive and slow. Without automation, every unit of growth demands a proportional increase in headcount and overhead.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-label">
+        <i data-lucide="layers" style="width:14px;height:14px"></i>
+        Our Services
+      </div>
+      <h2 class="section-title">Everything You Need to Automate &amp; Scale</h2>
+      <p class="section-sub">From strategy to deployment, we handle the full journey — ensuring your AI investments deliver measurable ROI within months, not years.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in fade-in-delay-1">
+        <div class="service-icon"><i data-lucide="bot" style="width:24px;height:24px"></i></div>
+        <h3>Intelligent Process Automation</h3>
+        <p>We identify and automate your highest-cost, highest-frequency manual processes — from invoice processing and HR workflows to customer onboarding and compliance reporting.</p>
+        <a href="#cta" class="service-link">Learn more <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+      </div>
+      <div class="service-card fade-in fade-in-delay-2">
+        <div class="service-icon"><i data-lucide="message-square" style="width:24px;height:24px"></i></div>
+        <h3>AI Customer Experience</h3>
+        <p>Deploy intelligent chatbots, virtual assistants, and automated communication flows that handle enquiries 24/7, qualify leads, and delight customers at every touchpoint.</p>
+        <a href="#cta" class="service-link">Learn more <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+      </div>
+      <div class="service-card fade-in fade-in-delay-3">
+        <div class="service-icon"><i data-lucide="bar-chart-2" style="width:24px;height:24px"></i></div>
+        <h3>Data Intelligence &amp; Analytics</h3>
+        <p>Unify your data sources into a single source of truth. We build custom dashboards and AI-powered forecasting tools that turn raw data into clear, actionable insights.</p>
+        <a href="#cta" class="service-link">Learn more <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+      </div>
+      <div class="service-card fade-in fade-in-delay-4">
+        <div class="service-icon"><i data-lucide="git-branch" style="width:24px;height:24px"></i></div>
+        <h3>Digital Transformation Strategy</h3>
+        <p>Not sure where to start? Our consultants map your current operations, identify the highest-impact opportunities, and deliver a phased roadmap aligned to your budget and goals.</p>
+        <a href="#cta" class="service-link">Learn more <i data-lucide="arrow-right" style="width:14px;height:14px"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits">
+  <div class="section-inner benefits-inner">
+    <div class="section-header centered">
+      <div class="section-label" style="color:var(--blue-light)">
+        <i data-lucide="trending-up" style="width:14px;height:14px"></i>
+        Proven Results
+      </div>
+      <h2 class="section-title">Numbers That Speak for Themselves</h2>
+      <p class="section-sub">Across 120+ engagements, our clients consistently see transformational improvements within the first 90 days of deployment.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item fade-in fade-in-delay-1">
+        <div class="stat-number">62<span>%</span></div>
+        <div class="stat-label">Average reduction in<br>manual processing time</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-2">
+        <div class="stat-number">3.8<span>x</span></div>
+        <div class="stat-label">Average ROI within<br>the first 12 months</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-3">
+        <div class="stat-number">90<span>d</span></div>
+        <div class="stat-label">Typical time to first<br>measurable results</div>
+      </div>
+      <div class="stat-item fade-in fade-in-delay-4">
+        <div class="stat-number">98<span>%</span></div>
+        <div class="stat-label">Client satisfaction<br>rate (NPS 72)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-label">
+        <i data-lucide="map" style="width:14px;height:14px"></i>
+        How It Works
+      </div>
+      <h2 class="section-title">A Clear Path From Chaos to Clarity</h2>
+      <p class="section-sub">We follow a structured, low-disruption process so you see results fast — without months of consultancy or lengthy IT projects.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-in fade-in-delay-1">
+        <div class="step-num">1</div>
+        <h3>Discovery &amp; Audit</h3>
+        <p>We spend time understanding your operations, pain points, and goals. Our team maps your existing workflows to identify the highest-ROI automation opportunities.</p>
+      </div>
+      <div class="step-card fade-in fade-in-delay-2">
+        <div class="step-num">2</div>
+        <h3>Strategy &amp; Roadmap</h3>
+        <p>You receive a clear, prioritised transformation roadmap with projected timelines, costs, and expected returns — no jargon, no ambiguity.</p>
+      </div>
+      <div class="step-card fade-in fade-in-delay-3">
+        <div class="step-num">3</div>
+        <h3>Build &amp; Deploy</h3>
+        <p>Our engineers build and integrate your automation solutions using proven platforms and custom AI models, with minimal disruption to your day-to-day operations.</p>
+      </div>
+      <div class="step-card fade-in fade-in-delay-4">
+        <div class="step-num">4</div>
+        <h3>Optimise &amp; Scale</h3>
+        <p>Post-launch, we monitor performance, gather feedback, and continuously optimise. As you grow, your automations scale with you — no starting over.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-label">
+        <i data-lucide="star" style="width:14px;height:14px"></i>
+        Client Stories
+      </div>
+      <h2 class="section-title">Real Businesses. Real Results.</h2>
+      <p class="section-sub">Don't take our word for it — here's what SME leaders across industries say about working with Nexus AI.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in fade-in-delay-1">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"Nexus AI automated our entire order fulfilment workflow in eight weeks. We've reclaimed 30 hours a week across the team and our error rate dropped to nearly zero. The ROI was obvious within the first month."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#4f7df9">SR</div>
+          <div>
+            <div class="author-name">Sophie Richardson</div>
+            <div class="author-role">COO, Brightleaf Distribution — Manchester, UK</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in fade-in-delay-2">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"We were sceptical AI was right for a 45-person accountancy firm, but Nexus changed our minds completely. Our client onboarding now takes 2 days instead of 2 weeks, and our team can focus on the work that actually matters."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#22c55e">MK</div>
+          <div>
+            <div class="author-name">Marcus Klein</div>
+            <div class="author-role">Managing Partner, Klein &amp; Associates — Berlin, DE</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in fade-in-delay-3">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>"The AI chatbot Nexus built handles 80% of our customer queries without human intervention. Our support team now focuses on complex cases, response times dropped from 6 hours to under 3 minutes, and customer satisfaction is at an all-time high."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:#f59e0b">AL</div>
+          <div>
+            <div class="author-name">Amara Levi</div>
+            <div class="author-role">Head of CX, Parkway Health Clinics — Toronto, CA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-label">
+        <i data-lucide="help-circle" style="width:14px;height:14px"></i>
+        FAQ
+      </div>
+      <h2 class="section-title">Common Questions</h2>
+      <p class="section-sub">Everything you need to know before booking a call. If you don't see your question here, just ask us directly.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do I need a large IT team or technical expertise to get started?
+          <i data-lucide="plus" class="faq-icon" style="width:20px;height:20px"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Not at all. We work with businesses of all technical maturity levels. Our team handles the end-to-end technical implementation, and we train your existing staff to use the new systems confidently. Most of our clients have no dedicated IT team.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How long does a typical project take?
+          <i data-lucide="plus" class="faq-icon" style="width:20px;height:20px"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Discovery and strategy typically take 2–3 weeks. The initial automation build usually runs 4–10 weeks depending on complexity. Most clients see their first live automations within 60–90 days of signing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What does it cost, and what ROI can I realistically expect?
+          <i data-lucide="plus" class="faq-icon" style="width:20px;height:20px"></i>
+        </button>
+        <div class="faq-answer">
+          <p>Project fees vary based on scope and complexity. Engagements typically start from £8,000 for focused automations. Across our client base, the average ROI within 12 months is 3.8x. We'll build a detailed ROI projection during your free strategy call before any commitment is made.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Which tools and platforms do you use?
+          <i data-lucide="plus" class="faq-icon" style="width:20px;height:20px"></i>
+        </button>
+        <div class="faq-answer">
+          <p>We're platform-agnostic and choose the best tools for your specific needs. We commonly work with Make, Zapier, n8n, Microsoft Power Automate, OpenAI APIs, Salesforce, HubSpot, and custom-built solutions. We integrate with your existing stack rather than replacing it.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What happens after the project is delivered?
+          <i data-lucide="plus" class="faq-icon" style="width:20px;height:20px"></i>
+        </button>
+        <div class="faq-answer">
+          <p>All clients receive a 30-day hypercare period post-launch with dedicated support. Beyond that, we offer flexible ongoing maintenance and optimisation retainers. Many of our clients continue working with us on additional automation initiatives as their confidence and appetite grows.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <h2>Ready to Build a Smarter Business?</h2>
+    <p>Book a free 45-minute strategy call. We'll review your operations, identify your top 3 automation opportunities, and outline a realistic path to implementation — no sales pressure, no obligation.</p>
+    <div class="cta-actions">
+      <a href="mailto:hello@nexus-ai.com" class="btn btn-white btn-xl">
+        <i data-lucide="calendar" style="width:18px;height:18px"></i>
+        Book My Free Strategy Call
+      </a>
+      <a href="mailto:hello@nexus-ai.com" class="btn btn-ghost btn-xl">Send Us a Message</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" style="color:white">
+          <div class="logo-icon">
+            <i data-lucide="zap" style="width:18px;height:18px;color:white;stroke-width:2.5"></i>
+          </div>
+          Nexus AI
+        </a>
+        <p>We help small and medium businesses harness AI automation and digital transformation to grow faster, operate smarter, and compete at the highest level.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Process Automation</a></li>
+          <li><a href="#services">AI Customer Experience</a></li>
+          <li><a href="#services">Data Intelligence</a></li>
+          <li><a href="#services">Digital Strategy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@nexus-ai.com">hello@nexus-ai.com</a></li>
+          <li><a href="tel:+442071234567">+44 207 123 4567</a></li>
+          <li><a href="#">London · Berlin · Toronto</a></li>
+          <li><a href="#cta">Book a Call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&#169; 2026 Nexus AI Ltd. All rights reserved. &middot; <a href="#" style="color:rgba(255,255,255,0.4);text-decoration:none">Privacy Policy</a> &middot; <a href="#" style="color:rgba(255,255,255,0.4);text-decoration:none">Terms</a></div>
+      <div class="social-links">
+        <a href="#" class="social-link" title="LinkedIn"><i data-lucide="linkedin" style="width:16px;height:16px"></i></a>
+        <a href="#" class="social-link" title="Twitter"><i data-lucide="twitter" style="width:16px;height:16px"></i></a>
+        <a href="#" class="social-link" title="YouTube"><i data-lucide="youtube" style="width:16px;height:16px"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  lucide.createIcons();
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 40 ? 'rgba(10,15,44,0.98)' : 'rgba(10,15,44,0.92)';
+  });
+</script>
+</body>
+</html>
